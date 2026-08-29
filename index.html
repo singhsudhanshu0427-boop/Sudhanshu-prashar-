@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PrivaChat — Private Messaging</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">Priva<span>Chat</span></div>
+    <div id="me"></div>
+    <button id="logout" class="ghost hidden">Log out</button>
+  </header>
+
+  <main>
+    <section id="authView" class="auth card">
+      <div class="hero">
+        <div class="badge">PRIVATE • USERNAME FIRST</div>
+        <h1>Chat privately.<br><span>Your username is your identity.</span></h1>
+        <p>Realtime messaging, groups, files and moderation — in one starter platform.</p>
+      </div>
+      <div class="authbox">
+        <div class="tabs"><button id="loginTab" class="active">Login</button><button id="registerTab">Create account</button></div>
+        <form id="authForm">
+          <input id="login" placeholder="Username or email" autocomplete="username" required>
+          <input id="email" class="hidden" placeholder="Email" type="email" autocomplete="email">
+          <input id="username" class="hidden" placeholder="Username (e.g. sudhanshu_01)">
+          <input id="password" placeholder="Password (8+ characters)" type="password" autocomplete="current-password" required>
+          <button class="primary" id="authBtn">Login</button>
+        </form>
+        <p id="authMsg" class="msg"></p>
+        <small>The first account created locally becomes the Owner for this development build.</small>
+      </div>
+    </section>
+
+    <section id="appView" class="layout hidden">
+      <aside class="sidebar">
+        <div class="section-title">Find people</div>
+        <div class="search"><input id="search" placeholder="@username"><button id="searchBtn">Search</button></div>
+        <div id="users"></div>
+        <div class="section-title">Groups</div>
+        <form id="groupForm" class="inlineform"><input id="groupName" placeholder="New group"><button>+</button></form>
+        <div id="groups"></div>
+        <div id="adminPanel" class="admin hidden">
+          <div class="section-title">Admin console</div>
+          <div id="adminUsers"></div>
+        </div>
+      </aside>
+
+      <section class="chat">
+        <div class="chathead">
+          <div><strong id="chatTitle">Select a user</strong><small id="chatSub"></small></div>
+          <button id="autoBtn" class="ghost">Automation</button>
+        </div>
+        <div id="messages" class="messages"><div class="empty">Choose someone from the left to start chatting.</div></div>
+        <div id="composer" class="composer hidden">
+          <input type="file" id="file" hidden>
+          <button id="fileBtn" class="icon">📎</button>
+          <input id="text" placeholder="Write a message…">
+          <label class="oneview"><input id="oneView" type="checkbox"> one-view</label>
+          <button id="send" class="primary">Send</button>
+        </div>
+      </section>
+    </section>
+  </main>
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="modalbox">
+    <button id="closeModal" class="close">×</button>
+    <h2>Business automation</h2>
+    <p>Create a simple keyword → reply rule.</p>
+    <form id="autoForm">
+      <input id="keyword" placeholder="Keyword, e.g. hello" required>
+      <textarea id="reply" placeholder="Automatic reply" required></textarea>
+      <button class="primary">Add rule</button>
+    </form>
+    <div id="rules"></div>
+  </div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
